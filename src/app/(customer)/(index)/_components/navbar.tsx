@@ -70,7 +70,7 @@ export default async function Navbar() {
           </>
         )}
         {/* {session ? <FormLogout /> : null} */}
-          <FormLogout />
+        <FormLogout />
       </div>
     </nav>
   );

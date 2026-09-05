@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionResult } from "@/types";
-import React from "react";
+import React, { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { signIn } from "../lib/actions";
 import Link from "next/link";
@@ -39,6 +39,7 @@ function SubmitButton() {
 
 export default function SignInPage() {
   const [state, formAction] = useFormState(signIn, initialFormState);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div
@@ -76,11 +77,16 @@ export default function SignInPage() {
           </div>
           <div className="flex flex-col gap-[10px]">
             <div className="flex items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
-              <div className="flex shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="flex shrink-0"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
                 <img src="./assets/icons/lock.svg" alt="icon" />
-              </div>
+              </button>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 id="password"
                 name="password"
                 className="appearance-none outline-none w-full placeholder:text-[#616369] placeholder:font-normal font-semibold text-black"

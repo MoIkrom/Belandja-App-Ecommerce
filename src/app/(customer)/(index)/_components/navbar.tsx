@@ -1,9 +1,20 @@
+/* eslint-disable @next/next/no-img-element */
 import { getUser } from '@/lib/auth'
+import prisma from '@/lib/prisma'
+import { getImageUrl } from '@/lib/supabase'
 import Link from 'next/link'
-import React from 'react'
 
 export default async function Navbar() {
     const {session, user} = await getUser()
+    const profile = session && user.role === "customer"
+        ? await prisma.user.findUnique({
+            where: { id: user.id },
+            select: { image: true }
+        })
+        : null
+    const profileImageUrl = profile?.image
+        ? getImageUrl(profile.image, "users")
+        : "/assets/photos/p4.png"
 
   return (
     <nav className="container max-w-[1130px] mx-auto flex items-center justify-between bg-[#0D5CD7] p-5 rounded-3xl">
@@ -33,9 +44,10 @@ export default async function Navbar() {
                 {session && user.role === "customer" ? (
                     <>
                     <p className="text-white">Hi, {user.name}</p>
-                <div className="w-[48px] h-[48px] flex shrink-0 rounded-full p-1 border border-[#E5E5E5] overflow-hidden">
-                    <img src="/assets/photos/p4.png" className="w-full h-full object-cover rounded-full" alt="photo" />
-                </div>
+                    <Link href="/profile" aria-label="Open profile" className="w-[48px] h-[48px] flex shrink-0 rounded-full p-1 border border-[#E5E5E5] overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={profileImageUrl} className="w-full h-full object-cover rounded-full" alt="photo" />
+                    </Link>
                     </>
                 ) : (
                     <>

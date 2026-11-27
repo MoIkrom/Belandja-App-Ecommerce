@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { Suspense } from "react";
 import Navbar from "./_components/navbar";
 import ListCategory from "./_components/list-category";
@@ -79,7 +80,7 @@ export default function LandingPage() {
 					<div className="flex items-center gap-[10px]">
 						<div className="w-[50px] h-[50px] flex shrink-0 rounded-full border-[5px] border-white overflow-hidden">
 							<img
-								src="assets/photos/p1.png"
+							src="assets/photos/p2.png"
 								className="w-full h-full object-cover"
 								alt="photo"
 							/>
@@ -113,7 +114,7 @@ export default function LandingPage() {
 					<div className="flex items-center gap-[10px]">
 						<div className="w-[50px] h-[50px] flex shrink-0 rounded-full border-[5px] border-white overflow-hidden">
 							<img
-								src="assets/photos/p3.png"
+							src="assets/photos/p2.png"
 								className="w-full h-full object-cover"
 								alt="photo"
 							/>

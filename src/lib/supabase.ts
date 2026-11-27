@@ -6,7 +6,7 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? "";
 // Create a single supabase client for interacting with your database
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-export const getImageUrl = (name: string, path: "brands" | "products" = "brands") => {
+export const getImageUrl = (name: string, path: "brands" | "products" | "users" = "brands") => {
 	const { data } = supabase.storage
 		.from("belanja")
 		.getPublicUrl(`public/${path}/${name}`);
@@ -16,24 +16,28 @@ export const getImageUrl = (name: string, path: "brands" | "products" = "brands"
 
 export const uploadFile = async (
 	file: File,
-	path: "brands" | "products" = "brands"
+	path: "brands" | "products" | "users" = "brands"
 ) => {
 	const fileType = file.type.split("/")[1];
 	const filename = `${path}-${Date.now()}.${fileType}`;
 
-	await supabase.storage
+	const { error } = await supabase.storage
 		.from("belanja")
 		.upload(`public/${path}/${filename}`, file, {
 			cacheControl: "3600",
 			upsert: false,
 		});
 
+	if (error) {
+		throw new Error(error.message);
+	}
+
 	return filename;
 };
 
 export const deleteFile = async (
 	filename: string,
-	path: "brands" | "products" = "brands"
+	path: "brands" | "products" | "users" = "brands"
 ) => {
 	await supabase.storage
 		.from("belanja")

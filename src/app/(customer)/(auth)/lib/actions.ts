@@ -52,7 +52,12 @@ export async function signIn(
         sessionCookie.attributes
     )
 
-    return redirect('/')
+    const next = formData.get("next")
+    const destination =
+        typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
+            ? next
+            : "/"
+    return redirect(destination)
 }
 
 export async function signUp(

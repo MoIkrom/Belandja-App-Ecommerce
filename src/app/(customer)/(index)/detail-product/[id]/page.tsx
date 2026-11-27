@@ -6,17 +6,14 @@ import PriceInfo from './_components/price-info'
 import { Tparams } from '@/types'
 import { getProductById } from './lib/data'
 import { redirect } from 'next/navigation'
-import { getUser } from '@/lib/auth'
+import { getImageUrl } from '@/lib/supabase'
 
 interface DetailProductProp {
 	params: Tparams;
 }
 
 export default async function DetailProductPage({params}: DetailProductProp) {
-    const {session} = await getUser()
     const product = await getProductById(Number.parseInt(params.id))
-    
-    console.log(session);
     
     if (!product) {
         return redirect('/')
@@ -248,10 +245,10 @@ export default async function DetailProductPage({params}: DetailProductProp) {
                 </div>
             </div>
         </div>
-        <PriceInfo isLogIn={session ? true : false} item={{ 
+        <PriceInfo item={{
             id: product.id,
             category_name: product.category.name,
-            image_url: product.images[0],
+            image_url: getImageUrl(product.images[0], 'products'),
             name: product.name,
             price: Number(product.price)
          }} />

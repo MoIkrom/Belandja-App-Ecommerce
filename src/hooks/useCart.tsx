@@ -14,9 +14,18 @@ export const useCart = create<CartState>()(
     persist(
         (set, get) => ({
             products: [],
-            addProduct: (cart) => set({
-                products: [...get().products.filter((item) => item.id !== cart.id), cart]
-            }),
+            addProduct: (cart) => {
+                const existing = get().products.find((item) => item.id === cart.id)
+                set({
+                    products: existing
+                        ? get().products.map((item) =>
+                            item.id === cart.id
+                                ? { ...item, quantity: item.quantity + cart.quantity }
+                                : item
+                        )
+                        : [...get().products, cart]
+                })
+            },
             increaseQuantity: (id) => {
                 const newProducts = get().products.map((item) => {
                     if (item.id === id) {

@@ -20,7 +20,7 @@ export async function storeOrder(
     const {session, user} = await getUser()
 
     if (!session) {
-        return redirect('/')
+        return redirect('/sign-in?next=%2Fpayment')
     }
 
     const parse = schemaShippingAddress.safeParse({

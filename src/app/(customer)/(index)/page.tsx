@@ -4,6 +4,7 @@ import Navbar from "./_components/navbar";
 import ListCategory from "./_components/list-category";
 import ListProducts from "./_components/list-products";
 import ListBrands from "./_components/list-brands";
+import Link from "next/link";
 
 export default function LandingPage() {
 	return (
@@ -30,18 +31,18 @@ export default function LandingPage() {
 							</p>
 						</div>
 						<div className="flex items-center gap-3">
-							<a
-								href=""
+							<Link
+								href="/categories"
 								className="p-[18px_24px] rounded-full font-semibold bg-[#0D5CD7] text-white"
 							>
-								Add to Cart
-							</a>
-							<a
-								href=""
+								Shop Categories
+							</Link>
+							<Link
+								href="/catalogs"
 								className="p-[18px_24px] rounded-full font-semibold bg-white"
 							>
-								View Details
-							</a>
+								Browse Products
+							</Link>
 						</div>
 					</div>
 					<div className="w-[588px] h-[360px] flex shrink-0 overflow-hidden relative">

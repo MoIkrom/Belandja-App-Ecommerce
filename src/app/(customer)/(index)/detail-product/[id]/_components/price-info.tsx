@@ -8,10 +8,9 @@ import React from 'react'
 
 interface PriceInfoProp {
     item: TProduct
-    isLogIn: boolean
 }
 
-export default function PriceInfo({item, isLogIn}: PriceInfoProp) {
+export default function PriceInfo({item}: PriceInfoProp) {
     const {addProduct} = useCart()
 
     const router = useRouter()
@@ -69,7 +68,7 @@ export default function PriceInfo({item, isLogIn}: PriceInfoProp) {
                     </div>
                 </div>
                 <div className="flex flex-col gap-3">
-                    <button disabled={!isLogIn} type='button' onClick={checkout} className="p-[12px_24px] bg-[#0D5CD7] rounded-full text-center font-semibold text-white disabled:opacity-60">Add to Cart</button>
+                    <button type='button' onClick={checkout} className="p-[12px_24px] bg-[#0D5CD7] rounded-full text-center font-semibold text-white">Add to Cart</button>
                     <a href="" className="p-[12px_24px] bg-white rounded-full text-center font-semibold border border-[#E5E5E5]">Save to Wishlist</a>
                 </div>
             </div>

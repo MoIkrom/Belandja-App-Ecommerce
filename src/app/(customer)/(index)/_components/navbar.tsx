@@ -26,7 +26,7 @@ export default async function Navbar() {
                     <Link href="/catalogs">Shop</Link>
                 </li>
                 <li className="hover:font-bold hover:text-[#FFC736] transition-all duration-300 text-white">
-                    <Link href="/">Categories</Link>
+                    <Link href="/categories">Categories</Link>
                 </li>
                 <li className="hover:font-bold hover:text-[#FFC736] transition-all duration-300 text-white">
                     <Link href="/">Testimonials</Link>

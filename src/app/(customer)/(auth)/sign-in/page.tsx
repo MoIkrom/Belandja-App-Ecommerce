@@ -24,7 +24,11 @@ function SubmitButton() {
 	);
 }
 
-export default function SignInPage() {
+export default function SignInPage({
+	searchParams,
+}: {
+	searchParams: { next?: string }
+}) {
 	const [state, formAction] = useFormState(signIn, initialFormState);
 
 	return (
@@ -37,6 +41,7 @@ export default function SignInPage() {
 					action={formAction}
 					className="w-[500px] bg-white p-[50px_30px] flex flex-col gap-5 rounded-3xl border border-[#E5E5E5]"
 				>
+					<input type="hidden" name="next" value={searchParams.next ?? "/"} />
 					<div className="flex justify-center">
 						<img src="./assets/logos/logo-black.svg" alt="logo" />
 					</div>

@@ -1,5 +1,6 @@
 import { getImageUrl } from "@/lib/supabase";
 import prisma from "../../../../../lib/prisma";
+import { cache } from "react";
 
 export async function getCategories() {
     try {
@@ -20,7 +21,7 @@ export async function getCategories() {
     }
 }
 
-export async function getProducts() {
+export const getProducts = cache(async function getProducts() {
     try {
         const products = await prisma.product.findMany({
             select: {
@@ -36,19 +37,15 @@ export async function getProducts() {
             }
         })
 
-        const response = products.map((item) => {
-            return {
-                ...item,
-                image_url: getImageUrl(item.images[0], 'products')
-            }
-        })
-
-        return response
+        return products.map((item) => ({
+            ...item,
+            image_url: getImageUrl(item.images[0], 'products')
+        }))
     } catch (error) {
         console.log(error);
         return []
     }
-}
+})
 
 export async function getBrands() {
     try {

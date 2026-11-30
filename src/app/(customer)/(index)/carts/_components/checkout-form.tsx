@@ -31,8 +31,8 @@ export default function CheckoutForm() {
     const [state, formAction] = useFormState(storeOrderParams, initialState)
 
   return (
-    <form action={formAction} id="checkout-info" className="container max-w-[1130px] mx-auto flex justify-between gap-5 mt-[50px] pb-[100px]">
-        <div className="w-[650px] flex flex-col shrink-0 gap-4 h-fit">
+    <form action={formAction} id="checkout-info" className="container max-w-[1130px] mx-auto mt-8 flex flex-col justify-between gap-8 pb-16 lg:mt-[50px] lg:flex-row lg:gap-5 lg:pb-[100px]">
+        <div className="flex w-full flex-col gap-4 h-fit lg:w-[650px] lg:shrink-0">
             <h2 className="font-bold text-2xl leading-[34px]">Your Shipping Address</h2>
             <div className="flex flex-col gap-5 p-[30px] rounded-3xl border border-[#E5E5E5] bg-white">
                 <div className="flex items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
@@ -47,14 +47,14 @@ export default function CheckoutForm() {
                     </div>
                     <input type="text" id="" name="address" className="appearance-none outline-none w-full placeholder:text-[#616369] placeholder:font-normal font-semibold text-black" placeholder="Write your active house address" required />
                 </div>
-                <div className="flex items-center gap-[30px]">
-                    <div className="flex items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[30px]">
+                    <div className="flex min-w-0 items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
                         <div className="flex shrink-0">
                             <img src="assets/icons/global.svg" alt="icon" />
                         </div>
                         <input type="text" id="" name="city" className="appearance-none outline-none w-full placeholder:text-[#616369] placeholder:font-normal font-semibold text-black" placeholder="City" required />
                     </div>
-                    <div className="flex items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
+                    <div className="flex min-w-0 items-center gap-[10px] rounded-full border border-[#E5E5E5] p-[12px_20px] focus-within:ring-2 focus-within:ring-[#FFC736] transition-all duration-300">
                         <div className="flex shrink-0">
                             <img src="assets/icons/location.svg" alt="icon" />
                         </div>
@@ -75,7 +75,7 @@ export default function CheckoutForm() {
                 </div>
             </div>
         </div>
-        <div className="flex flex-1 flex-col shrink-0 gap-4 h-fit">
+        <div className="flex w-full flex-col gap-4 h-fit lg:flex-1">
             <h2 className="font-bold text-2xl leading-[34px]">Payment Details</h2>
             <div className="w-full bg-white border border-[#E5E5E5] flex flex-col gap-[30px] p-[30px] rounded-3xl">
                 <a href="">

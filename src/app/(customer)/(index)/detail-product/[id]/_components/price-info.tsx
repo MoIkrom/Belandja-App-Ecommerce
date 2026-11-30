@@ -5,6 +5,7 @@ import { rupiahFormat } from '@/lib/utils'
 import { TCart, TProduct } from '@/types'
 import { useRouter } from 'next/navigation'
 import React from 'react'
+import { useNavigationLoading } from '../../../_components/navigation-loading'
 
 interface PriceInfoProp {
     item: TProduct
@@ -12,7 +13,7 @@ interface PriceInfoProp {
 
 export default function PriceInfo({item}: PriceInfoProp) {
     const {addProduct} = useCart()
-
+    const startLoading = useNavigationLoading()
     const router = useRouter()
 
 
@@ -24,12 +25,12 @@ export default function PriceInfo({item}: PriceInfoProp) {
         }
 
         addProduct(newCart)
-
+        startLoading()
         router.push('/carts')
     }
 
   return (
-    <div className="w-[302px] flex flex-col shrink-0 gap-5 h-fit">
+    <div className="flex w-full flex-col gap-5 h-fit lg:w-[302px] lg:shrink-0">
             <div className="w-full bg-white border border-[#E5E5E5] flex flex-col gap-[30px] p-[30px] rounded-3xl">
                 <div className="flex flex-col gap-1">
                     <p className="font-semibold">Brand New</p>

@@ -33,7 +33,7 @@ export default function SignUpPage() {
     <div id="signin" className="bg-[#EFF3FA] min-h-screen pt-[30px] pb-[50px] flex flex-col">
         
         <div className="container max-w-[1130px] mx-auto flex flex-1 items-center justify-center py-5">
-            <form action={formAction} className="w-[500px] bg-white p-[50px_30px] flex flex-col gap-5 rounded-3xl border border-[#E5E5E5]">
+            <form action={formAction} className="flex w-full max-w-[500px] flex-col gap-5 rounded-3xl border border-[#E5E5E5] bg-white p-6 sm:p-[50px_30px]">
                 <div className="flex justify-center">
                     <img src="assets/logos/logo-black.svg" alt="logo" />
                 </div>

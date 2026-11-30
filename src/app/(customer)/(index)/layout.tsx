@@ -1,4 +1,6 @@
 import { Poppins } from "next/font/google";
+import "flickity/css/flickity.css";
+import { NavigationLoadingProvider } from "./_components/navigation-loading";
 
 
 const poppins = Poppins({
@@ -15,7 +17,9 @@ export default function LandingRootLayout({
   }>) {
     return (
       <html lang="en">
-        <body className={poppins.className}>{children}</body>
+        <body className={poppins.className}>
+          <NavigationLoadingProvider>{children}</NavigationLoadingProvider>
+        </body>
       </html>
     );
   }

@@ -25,7 +25,7 @@ export default async function ListProducts({ title, isShowDetail = true }: ListP
 				</Link>
 				)}
 			</div>
-			<div className="grid grid-cols-5 gap-[30px]">
+			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:gap-6 lg:gap-[30px]">
 				{products.map((item) => (
 					<CardProduct key={`${item.name + item.id}`} item={{ 
 						category_name: item.category.name,

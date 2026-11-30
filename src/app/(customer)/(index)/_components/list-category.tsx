@@ -12,7 +12,7 @@ export default async function ListCategory() {
                 <h2 className="font-bold text-2xl leading-[34px]">Browse Products <br /> by Categories</h2>
                 <Link href="/categories" className="p-[12px_24px] border border-[#E5E5E5] rounded-full font-semibold">Explore All</Link>
             </div>
-            <div className="grid grid-cols-4 gap-[30px]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 lg:gap-[30px]">
                 {categories.map((item) => (
                     <Link key={`${item.name + item.id}`} href={`/categories/${item.id}`} className="categories-card">
                     <div className="bg-white flex items-center gap-[14px] p-5 rounded-[20px] ring-1 ring-[#E5E5E5] hover:ring-2 hover:ring-[#FFC736] transition-all duration-300 w-full">

@@ -21,10 +21,10 @@ export default async function DetailProductPage({params}: DetailProductProp) {
 
   return (
     <>
-    <header className="bg-[#EFF3FA] pt-[30px] h-[480px] -mb-[310px]">
+    <header className="bg-[#EFF3FA] pt-5 pb-8 sm:pt-[30px] sm:pb-[50px]">
         <Navbar />
     </header>
-    <div id="title" className="container max-w-[1130px] mx-auto flex items-center justify-between">
+    <div id="title" className="container max-w-[1130px] mx-auto flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-5">
             <div className="flex gap-5 items-center">
                 <a className="page text-sm text-[#6A7789] last-of-type:text-black">Shop</a>
@@ -33,7 +33,7 @@ export default async function DetailProductPage({params}: DetailProductProp) {
                 <span className="text-sm text-[#6A7789]">/</span>
                 <a className="page text-sm text-[#6A7789] last-of-type:text-black">Details</a>
             </div>
-            <h1 className="font-bold text-4xl leading-9">{product.name}</h1>
+            <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{product.name}</h1>
         </div>
         <div className="flex items-center gap-2 justify-end">
             <div className="flex items-center">
@@ -57,28 +57,28 @@ export default async function DetailProductPage({params}: DetailProductProp) {
         </div>
     </div>
     <CarouseImages images={product.images} />
-    <div id="details-benefits" className="container max-w-[1130px] mx-auto flex items-center gap-[50px] justify-center mt-[50px]">
+    <div id="details-benefits" className="container max-w-[1130px] mx-auto mt-8 flex flex-wrap items-center justify-center gap-5 sm:mt-[50px] sm:gap-8 lg:gap-[50px]">
         <div className="flex items-center gap-[10px]">
             <div className="w-12 h-12 flex shrink-0 rounded-full bg-[#FFC736] items-center justify-center overflow-hidden">
                 <img src="/assets/icons/star-outline.svg" alt="icon" />
             </div>
             <p className="font-semibold text-sm">Include Official <br /> Warranty</p>
         </div>
-        <div className="border-[0.5px] border-[#E5E5E5] h-12"></div>
+        <div className="hidden border-[0.5px] border-[#E5E5E5] h-12 sm:block"></div>
         <div className="flex items-center gap-[10px]">
             <div className="w-12 h-12 flex shrink-0 rounded-full bg-[#FFC736] items-center justify-center overflow-hidden">
                 <img src="/assets/icons/code-circle.svg" alt="icon" />
             </div>
             <p className="font-semibold text-sm">Bonus Mac OS <br /> Capitan Pro</p>
         </div>
-        <div className="border-[0.5px] border-[#E5E5E5] h-12"></div>
+        <div className="hidden border-[0.5px] border-[#E5E5E5] h-12 sm:block"></div>
         <div className="flex items-center gap-[10px]">
             <div className="w-12 h-12 flex shrink-0 rounded-full bg-[#FFC736] items-center justify-center overflow-hidden">
                 <img src="/assets/icons/like.svg" alt="icon" />
             </div>
             <p className="font-semibold text-sm">100% Original <br /> From Factory</p>
         </div>
-        <div className="border-[0.5px] border-[#E5E5E5] h-12"></div>
+        <div className="hidden border-[0.5px] border-[#E5E5E5] h-12 sm:block"></div>
         <div className="flex items-center gap-[10px]">
             <div className="w-12 h-12 flex shrink-0 rounded-full bg-[#FFC736] items-center justify-center overflow-hidden">
                 <img src="/assets/icons/tag.svg" alt="icon" />
@@ -86,8 +86,8 @@ export default async function DetailProductPage({params}: DetailProductProp) {
             <p className="font-semibold text-sm">Free Tax On <br /> Every Sale</p>
         </div>
     </div>
-    <div id="details-info" className="container max-w-[1030px] mx-auto flex justify-between gap-5 mt-[50px]">
-        <div className="max-w-[650px] w-full flex flex-col gap-[30px]">
+    <div id="details-info" className="container max-w-[1030px] mx-auto mt-8 flex flex-col justify-between gap-8 sm:mt-[50px] lg:flex-row lg:gap-5">
+        <div className="flex w-full max-w-[650px] flex-col gap-[30px]">
             <div id="about" className="flex flex-col gap-[10px]">
                 <h3 className="font-semibold">About Product</h3>
                 <p className="leading-[32px]">
@@ -96,7 +96,7 @@ export default async function DetailProductPage({params}: DetailProductProp) {
             </div>
             <div id="testi" className="flex flex-col gap-[10px]">
                 <h3 className="font-semibold">Real Testimonials</h3>
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="testi-card flex flex-col bg-white p-5 gap-5 border border-[#E5E5E5] rounded-[20px] h-fit">
                         <div className="flex">
                             <div className="flex shrink-0">
@@ -253,7 +253,7 @@ export default async function DetailProductPage({params}: DetailProductProp) {
             price: Number(product.price)
          }} />
     </div>
-    <div id="recommedations" className="container max-w-[1130px] mx-auto flex flex-col gap-[30px] pb-[100px] mt-[70px]">
+    <div id="recommedations" className="container max-w-[1130px] mx-auto mt-12 flex flex-col gap-[30px] pb-16 sm:mt-[70px] sm:pb-[100px]">
     <Suspense fallback={<span>Loading...</span>}>
                 <ListProducts
 					title={

@@ -23,7 +23,7 @@ export default function CartContent() {
                         <span className="text-sm text-[#6A7789]">/</span>
                         <span className="page text-sm text-black">Cart</span>
                     </div>
-                    <h1 className="font-bold text-4xl leading-9">My Shopping Cart</h1>
+                    <h1 className="text-3xl font-bold leading-tight sm:text-4xl">My Shopping Cart</h1>
                 </div>
             </div>
             {products.length === 0 ? (

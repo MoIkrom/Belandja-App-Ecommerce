@@ -11,12 +11,12 @@ import ProductListing from './_components/product-listing'
 export default function CatalogPage() {
   return (
     <>
-    <header className="bg-[#EFF3FA] pt-[30px] h-[351px] -mb-[181px]">
+    <header className="bg-[#EFF3FA] pt-[30px] min-h-[220px] -mb-[120px] sm:min-h-[260px] sm:-mb-[150px] lg:h-[351px] lg:min-h-0 lg:-mb-[181px]">
         <Navbar />
     </header>
     <SearchBar />
-    <div id="catalog" className="container max-w-[1130px] mx-auto flex gap-[30px] mt-[50px] pb-[100px]">
-        <form action="" className="flex flex-1 flex-col bg-white p-[30px] gap-5 h-fit border border-[#E5E5E5] rounded-[30px]">
+    <div id="catalog" className="container max-w-[1130px] mx-auto mt-8 flex flex-col gap-6 pb-16 lg:mt-[50px] lg:flex-row lg:gap-[30px] lg:pb-[100px]">
+        <form action="" className="flex w-full flex-col gap-5 rounded-[30px] border border-[#E5E5E5] bg-white p-5 sm:p-[30px] lg:w-[290px] lg:shrink-0">
             <h2 className="font-bold text-2xl leading-[34px]">Filters</h2>
             <FilterPrice />
             <hr className="border-[#E5E5E5]" />
@@ -28,7 +28,7 @@ export default function CatalogPage() {
             <hr className="border-[#E5E5E5]" />
             <FilterCategories />
         </form>
-        <div className="w-[780px] flex flex-col bg-white p-[30px] gap-[30px] h-fit border border-[#E5E5E5] rounded-[30px]">
+        <div className="flex w-full min-w-0 flex-col gap-6 rounded-[30px] border border-[#E5E5E5] bg-white p-5 sm:p-[30px] lg:flex-1">
             <h2 className="font-bold text-2xl leading-[34px]">Products</h2>
             <ProductListing />
         </div>

@@ -15,7 +15,7 @@ export default function PaymentContent() {
                         ← Back to Cart
                     </Link>
                     <p className="mb-2 text-sm font-semibold text-[#0D5CD7]">Secure checkout</p>
-                    <h1 className="text-4xl font-bold text-[#101828]">Payment</h1>
+                    <h1 className="text-3xl font-bold text-[#101828] sm:text-4xl">Payment</h1>
                 </div>
                 {products.length === 0 ? (
                     <div className="mb-20 rounded-3xl border border-dashed border-[#DDE3EA] bg-white px-6 py-16 text-center">

@@ -18,7 +18,7 @@ export default function ProductListing() {
   
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-[30px]">
+      <div className="grid grid-cols-1 gap-4 sm:gap-[30px]">
                 
                 <span>Loading...</span>
             </div>
@@ -26,7 +26,7 @@ export default function ProductListing() {
   }
 
   return (
-    <div className="grid grid-cols-3 gap-[30px]">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm:gap-6 lg:gap-[30px]">
                 {data?.map((product) => (
                   <CardProduct key={product.id + product.name} item={product} />
                 ))}
